@@ -8,6 +8,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
+      injectRegister: 'script-defer',
       includeAssets: ['favicon.png', 'apple-touch-icon.png'],
       manifest: {
         name: 'بلادي — خدمات ما بعد البيع',

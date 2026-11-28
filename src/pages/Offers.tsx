@@ -1,10 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Chevron, LargeTitle, SectionLabel } from '../components/Chrome'
 import { Tile } from '../components/Icon'
-import { offers, type IconName } from '../data/config'
-
-const ICONS: IconName[] = ['shield', 'tag', 'gear', 'cal']
-const COLORS = ['var(--green)', 'var(--blue)', 'var(--orange)', 'var(--indigo)']
+import { offers } from '../data/config'
 
 export default function Offers() {
   const hero = offers.find((o) => o.highlight) ?? offers[0]
@@ -29,9 +26,9 @@ export default function Offers() {
 
         {rest.length > 0 && <SectionLabel>عروض ثانية</SectionLabel>}
         <div className="list">
-          {rest.map((o, i) => (
+          {rest.map((o) => (
             <Link key={o.id} to={o.cta.to} className="row">
-              <Tile name={ICONS[i % ICONS.length]} bg={COLORS[i % COLORS.length]} size={34} radius={9} iconSize={18} />
+              <Tile name={o.icon} bg={o.color} size={34} radius={9} iconSize={18} />
               <span className="row__body">
                 <span className="row__text">
                   <span className="row__title">{o.title}</span>

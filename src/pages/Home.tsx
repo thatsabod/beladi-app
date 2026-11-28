@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom'
 import { Chevron, Logo } from '../components/Chrome'
 import { Icon, Tile } from '../components/Icon'
 import { CarPicker } from '../components/CarPicker'
-import { carLabel, useApp } from '../context/AppState'
+import { useApp } from '../context/AppState'
+import { carLabel } from '../lib/car'
 import { offers, type IconName } from '../data/config'
 import { oilStatus } from '../lib/garage'
 
@@ -33,7 +34,7 @@ export default function Home() {
         </div>
         <div style={{ display: 'flex', gap: 8 }}>
           <Link to="/offers" className="icon-btn" aria-label="العروض">
-            <Icon name="bell" size={20} stroke={1.9} />
+            <Icon name="tag" size={20} stroke={1.9} />
           </Link>
           <Link to="/garage" className="icon-btn" style={{ background: 'var(--blue)', color: '#fff' }} aria-label="كراجي">
             <Icon name="user" size={20} stroke={1.9} />

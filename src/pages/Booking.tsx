@@ -3,7 +3,8 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { LargeTitle, SectionLabel } from '../components/Chrome'
 import { Icon, Tile } from '../components/Icon'
 import { CarPicker } from '../components/CarPicker'
-import { carLabel, useApp } from '../context/AppState'
+import { useApp } from '../context/AppState'
+import { carLabel } from '../lib/car'
 import { branches, company, services, timeSlots } from '../data/config'
 import { nextDays } from '../lib/garage'
 import { bookingMessage, bookingRef, waLink } from '../lib/whatsapp'
@@ -28,15 +29,15 @@ export default function Booking() {
   const dayLabel = `${day.name} ${day.num}/${day.date.getMonth() + 1}`
   const label = carLabel(car)
   const ready = Boolean(car && slot)
-
-  function submit() {
-    if (!car || !slot) return
-    const ref = bookingRef(day.date, slot)
-    const msg = bookingMessage({ ref, branch: branch.name, car: label!, service: service.name, dayLabel, slot, name, notes })
-    const link = waLink(branch.phone ?? company.phones.maintenance, msg)
-    window.open(link, '_blank', 'noopener')
-    setSent({ ref, link })
-  }
+  const viaMain = !branch.phone
+  const ref = slot ? bookingRef(day.date, slot) : ''
+  // A real <a href> (not window.open) so iOS home-screen apps hand off to WhatsApp reliably.
+  const link = ready
+    ? waLink(
+        branch.phone ?? company.phones.maintenance,
+        bookingMessage({ ref, branch: branch.name, car: label!, service: service.name, dayLabel, slot: slot!, name, notes }),
+      )
+    : ''
 
   if (sent) {
     return (
@@ -89,6 +90,8 @@ export default function Booking() {
             </button>
           ))}
         </div>
+
+        {viaMain && <p className="notice">حجوزات فرع {branch.name} توصل لصيانة المركز الرئيسي، وهمه يحولوها للفرع.</p>}
 
         <button type="button" className="card row" onClick={() => setPicking(true)}>
           <Tile name="car" bg="var(--blue)" size={34} radius={9} iconSize={18} />
@@ -145,10 +148,17 @@ export default function Booking() {
         <span className="action-bar__summary">
           {ready ? `${service.name} · ${dayLabel} · ${slot} · فرع ${branch.name}` : !car ? 'اختار سيارتك حتى تكمل' : 'اختار الوقت المناسب'}
         </span>
-        <button type="button" className="btn btn--primary" disabled={!ready} onClick={submit}>
-          <Icon name="chat" size={18} color="#fff" stroke={2.2} />
-          أكّد الحجز على واتساب
-        </button>
+        {ready ? (
+          <a className="btn btn--primary" href={link} target="_blank" rel="noreferrer" onClick={() => setSent({ ref, link })}>
+            <Icon name="chat" size={18} color="#fff" stroke={2.2} />
+            أكّد الحجز على واتساب
+          </a>
+        ) : (
+          <button type="button" className="btn btn--primary" disabled>
+            <Icon name="chat" size={18} color="#fff" stroke={2.2} />
+            أكّد الحجز على واتساب
+          </button>
+        )}
       </div>
       {picking && <CarPicker onClose={() => setPicking(false)} />}
     </>

@@ -40,6 +40,8 @@ export interface Offer {
   details: string
   endsOn: string | null
   cta: { label: string; to: string }
+  icon: IconName
+  color: string
   highlight?: boolean
 }
 
@@ -125,6 +127,9 @@ export const services: Service[] = [
   { id: 'electric', name: 'كهرباء', icon: 'bolt', color: '#1E8E5A', note: 'فحص كهربائيات السيارة' },
 ]
 
+/** Service id that counts as an oil change in My Garage (restarts the oil counter). */
+export const OIL_SERVICE_ID = 'oil'
+
 /** Booking time slots. TODO(Beladi): confirm working hours. */
 export const timeSlots = ['9:00', '10:00', '11:00', '12:00', '1:00', '2:00', '3:00', '4:00']
 
@@ -137,6 +142,8 @@ export const offers: Offer[] = [
     details: 'على الصيانة وتبديل القطع الأساسية',
     endsOn: null,
     cta: { label: 'احجز بالعرض', to: '/booking' },
+    icon: 'tag',
+    color: '#C8243B',
     highlight: true,
   },
   {
@@ -146,6 +153,8 @@ export const offers: Offer[] = [
     details: 'ويا كل تبديل زيت وفلتر',
     endsOn: null,
     cta: { label: 'احجز فحصك', to: '/booking?service=oil' },
+    icon: 'shield',
+    color: '#1E8E5A',
   },
   {
     id: 'baic-d20',
@@ -154,6 +163,8 @@ export const offers: Offer[] = [
     details: 'اسأل عن تفاصيل العرض',
     endsOn: null,
     cta: { label: 'احجز بالعرض', to: '/booking' },
+    icon: 'tag',
+    color: '#1F3A8F',
   },
   {
     id: 'baic-x25-parts',
@@ -162,6 +173,8 @@ export const offers: Offer[] = [
     details: 'قطع أصلية ومضمونة',
     endsOn: null,
     cta: { label: 'شوف القطع', to: '/parts' },
+    icon: 'gear',
+    color: '#D9700F',
   },
 ]
 

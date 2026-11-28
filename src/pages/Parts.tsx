@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react'
 import { LargeTitle } from '../components/Chrome'
 import { Icon, Tile } from '../components/Icon'
 import { CarPicker } from '../components/CarPicker'
-import { carLabel, useApp } from '../context/AppState'
+import { useApp } from '../context/AppState'
+import { carLabel } from '../lib/car'
 import { company, partCategories, parts } from '../data/config'
 import { filterParts } from '../lib/garage'
 import { partMessage, waLink } from '../lib/whatsapp'
@@ -55,7 +56,13 @@ export default function Parts() {
         ) : (
           <ul className="list" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
             {list.map((p) => {
-              const status = p.inStock === true ? ['متوفر', 'var(--green)'] : p.inStock === false ? ['خلصان حالياً', 'var(--red)'] : ['اسأل عن التوفر', 'var(--orange)']
+              const price = p.price != null ? `${p.price.toLocaleString('en-US')} د.ع` : null
+              const status: [string, string, string | null] =
+                p.inStock === true
+                  ? ['متوفر', 'var(--green)', price ?? 'اسأل عن السعر']
+                  : p.inStock === false
+                    ? ['خلصان حالياً', 'var(--red)', price]
+                    : [price ? 'اسأل عن التوفر' : 'اسأل عن التوفر والسعر', 'var(--orange)', price]
               return (
                 <li key={p.id} className="row" style={{ minHeight: 70 }}>
                   <span className="part-thumb">
@@ -66,7 +73,7 @@ export default function Parts() {
                       <span className="row__title">{p.name}</span>
                       <span className="row__sub" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                         <span className="dot" style={{ background: status[1] }} />
-                        {status[0]} · {p.price != null ? `${p.price.toLocaleString('en-US')} د.ع` : 'اسأل عن السعر'}
+                        {status[2] ? `${status[0]} · ${status[2]}` : status[0]}
                       </span>
                     </span>
                     {p.inStock === false ? (

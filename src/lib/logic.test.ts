@@ -56,9 +56,8 @@ describe('oil reminder', () => {
     expect(s.used).toBe(1)
   })
 
-  it('treats an odometer lower than the last change as zero driven', () => {
-    const s = oilStatus({ ...emptyGarage, oilChangedAtKm: 10000, currentKm: 9000, oilIntervalKm: 5000 })!
-    expect(s.remainingKm).toBe(5000)
+  it('gives no estimate when the odometer is below the last-change reading', () => {
+    expect(oilStatus({ ...emptyGarage, oilChangedAtKm: 10000, currentKm: 9000, oilIntervalKm: 5000 })).toBeNull()
   })
 })
 
