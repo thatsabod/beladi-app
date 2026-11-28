@@ -29,6 +29,11 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,png,svg,woff2}'],
         navigateFallback: '/index.html',
+        // registerSW.js only registers the worker, so the worker must activate itself;
+        // otherwise every new deploy waits until all tabs are closed.
+        skipWaiting: true,
+        clientsClaim: true,
+        cleanupOutdatedCaches: true,
       },
     }),
   ],

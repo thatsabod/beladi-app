@@ -22,8 +22,12 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   })
   const [garage, setGarage] = useState<GarageData>(() => sanitizeGarage(loadValue<unknown>(GARAGE_KEY, null)))
 
-  useEffect(() => save(CAR_KEY, car), [car])
-  useEffect(() => save(GARAGE_KEY, garage), [garage])
+  useEffect(() => {
+    save(CAR_KEY, car)
+  }, [car])
+  useEffect(() => {
+    save(GARAGE_KEY, garage)
+  }, [garage])
 
   return <Ctx.Provider value={{ car, setCar, garage, setGarage }}>{children}</Ctx.Provider>
 }
