@@ -1,7 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { lazy, Suspense, useEffect, type ComponentType } from 'react'
 import { AppStateProvider } from './context/AppState'
-import { TabBar } from './components/Chrome'
+import { Skeleton, TabBar } from './components/Chrome'
 import Home from './pages/Home'
 
 /**
@@ -50,7 +50,7 @@ function Shell() {
     <div className="app">
       <ScrollTop />
       <div className="route" key={pathname}>
-        <Suspense fallback={null}>
+        <Suspense fallback={<Skeleton />}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/booking" element={<Booking />} />

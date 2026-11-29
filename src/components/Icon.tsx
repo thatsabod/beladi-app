@@ -33,15 +33,18 @@ interface Props {
   size?: number
   color?: string
   stroke?: number
+  /** Soft fill behind the outline (used for the active tab). */
+  filled?: boolean
 }
 
-export function Icon({ name, size = 22, color = 'currentColor', stroke = 2 }: Props) {
+export function Icon({ name, size = 22, color = 'currentColor', stroke = 2, filled = false }: Props) {
   return (
     <svg
       width={size}
       height={size}
       viewBox="0 0 24 24"
-      fill="none"
+      fill={filled ? 'currentColor' : 'none'}
+      fillOpacity={filled ? 0.16 : undefined}
       stroke={color}
       strokeWidth={stroke}
       strokeLinecap="round"
@@ -53,9 +56,10 @@ export function Icon({ name, size = 22, color = 'currentColor', stroke = 2 }: Pr
   )
 }
 
+/** iOS-style icon tile; `bg` is a brand colour or CSS variable, the gradient comes from styles.css. */
 export function Tile({ name, bg, size = 40, radius = 11, iconSize = 20 }: { name: IconName; bg: string; size?: number; radius?: number; iconSize?: number }) {
   return (
-    <span className="tile" style={{ width: size, height: size, borderRadius: radius, background: bg }}>
+    <span className="tile" style={{ width: size, height: size, borderRadius: radius, ['--c' as string]: bg }}>
       <Icon name={name} size={iconSize} color="#fff" stroke={2.2} />
     </span>
   )

@@ -27,7 +27,9 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,png,svg,woff2}'],
+        globPatterns: ['**/*.{js,css,html,png,jpg,svg,woff2}'],
+        // Only the Arabic + Latin font subsets are used; skip the rest from the offline cache.
+        globIgnores: ['**/*vietnamese*', '**/*latin-ext*', '**/*cyrillic*', '**/og.jpg'],
         navigateFallback: '/index.html',
         // registerSW.js only registers the worker, so the worker must activate itself;
         // otherwise every new deploy waits until all tabs are closed.

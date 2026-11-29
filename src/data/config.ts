@@ -119,12 +119,12 @@ export const branches: Branch[] = [
 ]
 
 export const services: Service[] = [
-  { id: 'periodic', name: 'صيانة دورية', icon: 'gear', color: '#1F3A8F', note: 'فحص شامل للسيارة' },
-  { id: 'oil', name: 'زيت + فحص', icon: 'drop', color: '#D9700F', note: 'فحص مجاني +20 نقطة ويا تبديل الزيت والفلتر' },
-  { id: 'ac', name: 'المكيف', icon: 'snow', color: '#0E7C86', note: 'فحص وصيانة المكيف' },
-  { id: 'suspension', name: 'التعليق', icon: 'susp', color: '#4B4FC4', note: 'فحص منظومة التعليق' },
-  { id: 'body', name: 'سمكرة وصبغ', icon: 'brush', color: '#C8243B', note: 'سمكرة وصبغ لكل الأنواع' },
-  { id: 'electric', name: 'كهرباء', icon: 'bolt', color: '#1E8E5A', note: 'فحص كهربائيات السيارة' },
+  { id: 'periodic', name: 'صيانة دورية', icon: 'gear', color: 'var(--blue)', note: 'فحص شامل للسيارة' },
+  { id: 'oil', name: 'زيت + فحص', icon: 'drop', color: 'var(--orange)', note: 'فحص مجاني +20 نقطة ويا تبديل الزيت والفلتر' },
+  { id: 'ac', name: 'المكيف', icon: 'snow', color: 'var(--teal)', note: 'فحص وصيانة المكيف' },
+  { id: 'suspension', name: 'التعليق', icon: 'susp', color: 'var(--indigo)', note: 'فحص منظومة التعليق' },
+  { id: 'body', name: 'سمكرة وصبغ', icon: 'brush', color: 'var(--red)', note: 'سمكرة وصبغ لكل الأنواع' },
+  { id: 'electric', name: 'كهرباء', icon: 'bolt', color: 'var(--green)', note: 'فحص كهربائيات السيارة' },
 ]
 
 /** Service id that counts as an oil change in My Garage (restarts the oil counter). */
@@ -143,7 +143,7 @@ export const offers: Offer[] = [
     endsOn: null,
     cta: { label: 'احجز بالعرض', to: '/booking' },
     icon: 'tag',
-    color: '#C8243B',
+    color: 'var(--red)',
     highlight: true,
   },
   {
@@ -154,7 +154,7 @@ export const offers: Offer[] = [
     endsOn: null,
     cta: { label: 'احجز فحصك', to: '/booking?service=oil' },
     icon: 'shield',
-    color: '#1E8E5A',
+    color: 'var(--green)',
   },
   {
     id: 'baic-d20',
@@ -164,7 +164,7 @@ export const offers: Offer[] = [
     endsOn: null,
     cta: { label: 'احجز بالعرض', to: '/booking' },
     icon: 'tag',
-    color: '#1F3A8F',
+    color: 'var(--blue)',
   },
   {
     id: 'baic-x25-parts',
@@ -174,7 +174,7 @@ export const offers: Offer[] = [
     endsOn: null,
     cta: { label: 'شوف القطع', to: '/parts' },
     icon: 'gear',
-    color: '#D9700F',
+    color: 'var(--orange)',
   },
 ]
 

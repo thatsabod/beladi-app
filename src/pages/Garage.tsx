@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Chevron, LargeTitle, SectionLabel } from '../components/Chrome'
+import { Chevron, Gauge, LargeTitle, SectionLabel } from '../components/Chrome'
 import { Icon, Tile } from '../components/Icon'
 import { CarPicker } from '../components/CarPicker'
 import { ComplaintSheet } from '../components/ComplaintSheet'
@@ -58,7 +58,7 @@ export default function Garage() {
         title="كراجي"
         trailing={
           <button type="button" className="icon-btn" aria-label="تعديل السيارة" onClick={() => setPicking(true)}>
-            <Icon name="car" size={20} color="var(--blue)" stroke={2} />
+            <Icon name="car" size={20} color="var(--accent-text)" stroke={2} />
           </button>
         }
       />
@@ -88,9 +88,18 @@ export default function Garage() {
         <SectionLabel>الزيت</SectionLabel>
         <div className="card stack">
           <div className="hstack">
-            <Tile name="drop" bg="var(--orange)" />
+            {oil ? (
+              <Gauge value={oil.used} color={oil.due ? 'var(--red)' : 'var(--orange)'} size={72}>
+                <b>{Math.round(oil.used * 100)}%</b>
+                <small>مستهلك</small>
+              </Gauge>
+            ) : (
+              <Tile name="drop" bg="var(--orange)" size={46} radius={14} iconSize={22} />
+            )}
             <span className="row__text" style={{ padding: 0 }}>
-              <span className="row__title">{kmBackwards ? 'صحّح أرقام العداد' : !oil ? 'سجّل العداد حتى نحسبلك' : oil.due ? 'وكت تبديل الزيت' : `باقي ${fmt(oil.remainingKm)} كم`}</span>
+              <span className="row__title" style={{ fontFamily: 'var(--font-display)', fontSize: 17 }}>
+                {kmBackwards ? 'صحّح أرقام العداد' : !oil ? 'سجّل العداد حتى نحسبلك' : oil.due ? 'وكت تبديل الزيت' : `باقي ${fmt(oil.remainingKm)} كم`}
+              </span>
               <span className="row__sub">{oil?.due ? `فات موعده بـ ${fmt(-oil.remainingKm)} كم` : 'حسب نوع الدهن اللي تستخدمه'}</span>
             </span>
             {oil && (
@@ -99,11 +108,6 @@ export default function Garage() {
               </Link>
             )}
           </div>
-          {oil && (
-            <div className="progress" role="progressbar" aria-label="المسافة من آخر تبديل زيت" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(oil.used * 100)}>
-              <span style={{ width: `${Math.round(oil.used * 100)}%`, background: oil.due ? 'var(--red)' : 'var(--orange)' }} />
-            </div>
-          )}
           <div className="km-grid">
             <label className="field">
               <span className="field__label">العداد هسه</span>
@@ -124,7 +128,7 @@ export default function Garage() {
         <SectionLabel>الضمان والشكاوي</SectionLabel>
         <div className="list">
           <button type="button" className="row" onClick={() => setComplaining(true)}>
-            <Tile name="shield" bg="var(--green)" size={34} radius={9} iconSize={18} />
+            <Tile name="shield" bg="var(--green)" size={40} radius={12} iconSize={20} />
             <span className="row__body">
               <span className="row__text">
                 <span className="row__title">عندي مشكلة بعد الصيانة</span>
@@ -183,11 +187,11 @@ export default function Garage() {
         <SectionLabel>نصايح بلادي</SectionLabel>
         <div className="list">
           <div className="row">
-            <Tile name="thermo" bg="var(--teal)" size={34} radius={9} iconSize={18} />
+            <Tile name="thermo" bg="var(--teal)" size={40} radius={12} iconSize={20} />
             <span className="row__body"><span className="row__text"><span className="row__title">اكشف على ماي الراديتر</span><span className="row__sub">خصوصاً بالصيف</span></span></span>
           </div>
           <div className="row">
-            <Tile name="snow" bg="var(--blue)" size={34} radius={9} iconSize={18} />
+            <Tile name="snow" bg="var(--blue)" size={40} radius={12} iconSize={20} />
             <span className="row__body"><span className="row__text"><span className="row__title">صيانة المكيف قبل الصيف</span><span className="row__sub">فحص وتعبئة</span></span></span>
           </div>
         </div>

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { brands, models, type Brand } from '../data/config'
 import { useApp } from '../context/AppState'
 import { Sheet } from './Sheet'
+import { Segmented } from './Chrome'
 
 const YEARS = Array.from({ length: 2026 - 2008 + 1 }, (_, i) => String(2026 - i))
 
@@ -19,14 +20,8 @@ export function CarPicker({ onClose }: { onClose: () => void }) {
   return (
     <Sheet title="سيارتي" icon="car" iconBg="var(--blue)" onClose={onClose}>
       <div className="field">
-        <span className="field__label" id="brand-label">الماركة</span>
-        <div className="segmented" role="radiogroup" aria-labelledby="brand-label">
-          {brands.map((b) => (
-            <button key={b.id} type="button" role="radio" aria-checked={b.id === brand} className={'segmented__item' + (b.id === brand ? ' is-on' : '')} onClick={() => pickBrand(b.id)}>
-              {b.name}
-            </button>
-          ))}
-        </div>
+        <span className="field__label">الماركة</span>
+        <Segmented items={brands} value={brand} onChange={pickBrand} label="الماركة" />
       </div>
 
       <div className="field">

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Chevron, LargeTitle, SectionLabel } from '../components/Chrome'
-import { Tile } from '../components/Icon'
+import { Icon, Tile } from '../components/Icon'
 import { offers } from '../data/config'
 
 export default function Offers() {
@@ -10,17 +10,18 @@ export default function Offers() {
     <>
       <LargeTitle title="العروض" back />
       <main className="page">
-        <Link to={hero.cta.to} className="hero hero--red">
-          <span className="hero__deco" aria-hidden="true" style={{ left: -50, bottom: -70, width: 200, height: 200, borderRadius: 100, background: 'rgba(255,255,255,.1)' }} />
-          <span className="hero__deco" aria-hidden="true" style={{ left: 60, top: -40, width: 110, height: 110, borderRadius: 55, background: 'rgba(255,255,255,.08)' }} />
+        <Link to={hero.cta.to} className="hero hero--red" style={{ minHeight: 210 }}>
+          <span className="hero__deco" aria-hidden="true" style={{ left: -60, bottom: -80, width: 220, height: 220, borderRadius: 110, background: 'rgba(255,255,255,.1)' }} />
+          <span className="hero__deco" aria-hidden="true" style={{ left: 70, top: -50, width: 120, height: 120, borderRadius: 60, background: 'rgba(255,255,255,.08)' }} />
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span className="badge" style={{ background: 'rgba(255,255,255,.2)' }}>{hero.tag}</span>
-            {hero.endsOn && <span style={{ fontSize: 12, opacity: 0.9 }}>ينتهي {hero.endsOn}</span>}
+            <span className="badge badge--glass">{hero.tag}</span>
+            {hero.endsOn && <span className="hero__kicker">ينتهي {hero.endsOn}</span>}
           </div>
-          <span style={{ fontSize: 36, fontWeight: 700, lineHeight: 1.2, marginTop: 4 }}>{hero.title}</span>
-          <span style={{ fontSize: 16, fontWeight: 600 }}>{hero.details}</span>
-          <span className="pill pill--white" style={{ alignSelf: 'flex-start', marginTop: 8, height: 40, padding: '0 18px', fontSize: 14, color: 'var(--red)' }}>
+          <span className="hero__big" style={{ marginTop: 6 }}>{hero.title}</span>
+          <span className="hero__text" style={{ fontSize: 16, fontWeight: 600, opacity: 1 }}>{hero.details}</span>
+          <span className="pill pill--glass" style={{ alignSelf: 'flex-start', marginTop: 'auto', height: 40, padding: '0 18px', fontSize: 14, color: 'var(--red)' }}>
             {hero.cta.label}
+            <Icon name="fwd" size={16} stroke={2.6} />
           </span>
         </Link>
 
@@ -28,7 +29,7 @@ export default function Offers() {
         <div className="list">
           {rest.map((o) => (
             <Link key={o.id} to={o.cta.to} className="row">
-              <Tile name={o.icon} bg={o.color} size={34} radius={9} iconSize={18} />
+              <Tile name={o.icon} bg={o.color} size={40} radius={12} iconSize={20} />
               <span className="row__body">
                 <span className="row__text">
                   <span className="row__title">{o.title}</span>

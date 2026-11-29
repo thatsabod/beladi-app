@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { LargeTitle, SectionLabel } from '../components/Chrome'
+import { LargeTitle, Segmented, SectionLabel } from '../components/Chrome'
 import { Icon, Tile } from '../components/Icon'
 import { CarPicker } from '../components/CarPicker'
 import { useApp } from '../context/AppState'
-import { carLabel } from '../lib/car'
 import { branches, company, services, timeSlots } from '../data/config'
+import { carLabel } from '../lib/car'
 import { nextDays } from '../lib/garage'
 import { bookingMessage, bookingRef, waLink } from '../lib/whatsapp'
 
@@ -33,24 +33,25 @@ export default function Booking() {
   const ref = slot ? bookingRef(day.date, slot) : ''
   // A real <a href> (not window.open) so iOS home-screen apps hand off to WhatsApp reliably.
   const link = ready
-    ? waLink(
-        branch.phone ?? company.phones.maintenance,
-        bookingMessage({ ref, branch: branch.name, car: label!, service: service.name, dayLabel, slot: slot!, name, notes }),
-      )
+    ? waLink(branch.phone ?? company.phones.maintenance, bookingMessage({ ref, branch: branch.name, car: label!, service: service.name, dayLabel, slot: slot!, name, notes }))
     : ''
 
   if (sent) {
     return (
       <>
         <LargeTitle title="تم إرسال الطلب" back />
-        <main className="page" style={{ alignItems: 'center', textAlign: 'center' }}>
-          <span className="done-check">
-            <Icon name="check" size={44} color="#fff" stroke={2.6} />
-          </span>
-          <p className="muted" style={{ fontSize: 15, lineHeight: 1.7 }}>
-            انفتح واتساب ويا تفاصيل الحجز. دز الرسالة، وفرع {branch.name} راح يأكدلك الموعد.
-          </p>
-          <div className="list" style={{ width: '100%', textAlign: 'start' }}>
+        <main className="page">
+          <div className="done">
+            <span className="done__badge" aria-hidden="true">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M5 12l5 5 9-10" />
+              </svg>
+            </span>
+            <p className="muted" style={{ fontSize: 15, lineHeight: 1.75 }}>
+              انفتح واتساب ويا تفاصيل الحجز. دز الرسالة، وفرع {branch.name} راح يأكدلك الموعد.
+            </p>
+          </div>
+          <div className="list">
             {[
               ['رقم الطلب', sent.ref],
               ['الخدمة', service.name],
@@ -71,7 +72,7 @@ export default function Booking() {
           <button type="button" className="btn btn--ghost" onClick={() => { setSent(null); setSlot(null) }}>
             حجز جديد
           </button>
-          <Link to="/" style={{ color: 'var(--blue)', padding: 8 }}>
+          <Link to="/" className="footnote" style={{ color: 'var(--accent-text)', fontSize: 15, padding: 6 }}>
             رجوع للرئيسية
           </Link>
         </main>
@@ -81,41 +82,49 @@ export default function Booking() {
 
   return (
     <>
-      <LargeTitle title="حجز موعد" back />
-      <main className="page" style={{ paddingBottom: 130 }}>
-        <div className="segmented" role="radiogroup" aria-label="الفرع">
-          {branches.map((b) => (
-            <button key={b.id} type="button" role="radio" aria-checked={b.id === branchId} className={'segmented__item' + (b.id === branchId ? ' is-on' : '')} onClick={() => setBranchId(b.id)}>
-              {b.name}
-            </button>
-          ))}
-        </div>
-
+      <LargeTitle title="حجز موعد" back subtitle="خمس خطوات وتوصل الشركة على واتساب" />
+      <main className="page" style={{ paddingBottom: 136 }}>
+        <SectionLabel step={1} done>
+          الفرع
+        </SectionLabel>
+        <Segmented items={branches.map((b) => ({ id: b.id, name: b.name }))} value={branchId} onChange={setBranchId} label="الفرع" />
         {viaMain && <p className="notice">حجوزات فرع {branch.name} توصل لصيانة المركز الرئيسي، وهمه يحولوها للفرع.</p>}
 
+        <SectionLabel step={2} done={!!car}>
+          السيارة
+        </SectionLabel>
         <button type="button" className="card row" onClick={() => setPicking(true)}>
-          <Tile name="car" bg="var(--blue)" size={34} radius={9} iconSize={18} />
+          <Tile name="car" bg="var(--blue)" size={40} radius={12} iconSize={20} />
           <span className="row__body">
             <span className="row__text">
-              <span className="row__sub">السيارة</span>
               <span className="row__title">{label ?? 'اختار سيارتك'}</span>
+              {!car && <span className="row__sub">حتى نعرف شنو تحتاج</span>}
             </span>
-            <span style={{ color: 'var(--blue)', fontSize: 14 }}>{car ? 'تغيير' : 'اختيار'}</span>
+            <span className="pill pill--tint">{car ? 'تغيير' : 'اختيار'}</span>
           </span>
         </button>
 
-        <SectionLabel>الخدمة</SectionLabel>
+        <SectionLabel step={3} done>
+          الخدمة
+        </SectionLabel>
         <div className="svc-grid" role="radiogroup" aria-label="الخدمة">
           {services.map((s) => (
             <button key={s.id} type="button" role="radio" aria-checked={s.id === serviceId} className={'svc' + (s.id === serviceId ? ' is-on' : '')} onClick={() => setServiceId(s.id)}>
-              <Tile name={s.icon} bg={s.color} size={34} radius={10} iconSize={18} />
+              <span className="svc__check" aria-hidden="true">
+                <Icon name="check" size={12} stroke={3} />
+              </span>
+              <Tile name={s.icon} bg={s.color} size={38} radius={11} iconSize={19} />
               <span>{s.name}</span>
             </button>
           ))}
         </div>
-        <p className="muted" style={{ fontSize: 12.5, padding: '0 6px', marginTop: -6 }}>{service.note}</p>
+        <p className="muted" style={{ fontSize: 12.5, padding: '0 6px', marginTop: -6 }}>
+          {service.note}
+        </p>
 
-        <SectionLabel>اليوم</SectionLabel>
+        <SectionLabel step={4} done>
+          اليوم
+        </SectionLabel>
         <div className="chips" role="radiogroup" aria-label="اليوم">
           {days.map((d, i) => (
             <button key={d.num} type="button" role="radio" aria-checked={i === dayIdx} className={'day' + (i === dayIdx ? ' is-on' : '')} onClick={() => setDayIdx(i)}>
@@ -125,7 +134,9 @@ export default function Booking() {
           ))}
         </div>
 
-        <SectionLabel>الوقت</SectionLabel>
+        <SectionLabel step={5} done={!!slot}>
+          الوقت
+        </SectionLabel>
         <div className="slot-grid" role="radiogroup" aria-label="الوقت">
           {timeSlots.map((t) => (
             <button key={t} type="button" role="radio" aria-checked={t === slot} className={'slot' + (t === slot ? ' is-on' : '')} onClick={() => setSlot(t)}>
@@ -145,17 +156,15 @@ export default function Booking() {
       </main>
 
       <div className="action-bar">
-        <span className="action-bar__summary">
-          {ready ? `${service.name} · ${dayLabel} · ${slot} · فرع ${branch.name}` : !car ? 'اختار سيارتك حتى تكمل' : 'اختار الوقت المناسب'}
-        </span>
+        <span className="action-bar__summary">{ready ? `${service.name} · ${dayLabel} · ${slot} · فرع ${branch.name}` : !car ? 'اختار سيارتك حتى تكمل' : 'اختار الوقت المناسب'}</span>
         {ready ? (
           <a className="btn btn--primary" href={link} target="_blank" rel="noreferrer" onClick={() => setSent({ ref, link })}>
-            <Icon name="chat" size={18} color="#fff" stroke={2.2} />
+            <Icon name="chat" size={19} color="#fff" stroke={2.2} />
             أكّد الحجز على واتساب
           </a>
         ) : (
           <button type="button" className="btn btn--primary" disabled>
-            <Icon name="chat" size={18} color="#fff" stroke={2.2} />
+            <Icon name="chat" size={19} color="#fff" stroke={2.2} />
             أكّد الحجز على واتساب
           </button>
         )}

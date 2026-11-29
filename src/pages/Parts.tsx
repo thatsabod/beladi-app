@@ -3,10 +3,18 @@ import { LargeTitle } from '../components/Chrome'
 import { Icon, Tile } from '../components/Icon'
 import { CarPicker } from '../components/CarPicker'
 import { useApp } from '../context/AppState'
+import { company, partCategories, parts, type IconName, type PartCategory } from '../data/config'
 import { carLabel } from '../lib/car'
-import { company, partCategories, parts } from '../data/config'
 import { filterParts } from '../lib/garage'
 import { partMessage, waLink } from '../lib/whatsapp'
+
+const CATEGORY_LOOK: Record<PartCategory, { icon: IconName; color: string }> = {
+  filters: { icon: 'drop', color: 'var(--teal)' },
+  engine: { icon: 'gear', color: 'var(--orange)' },
+  suspension: { icon: 'susp', color: 'var(--indigo)' },
+  electric: { icon: 'bolt', color: 'var(--green)' },
+  body: { icon: 'brush', color: 'var(--red)' },
+}
 
 export default function Parts() {
   const { car } = useApp()
@@ -23,16 +31,16 @@ export default function Parts() {
         <label className="search">
           <Icon name="search" size={18} stroke={2.2} />
           <span className="vh">ابحث عن قطعة</span>
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="فلتر، بلكات، درايم شفت…" />
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="فلتر، بلكات، درايم شفت…" enterKeyHint="search" />
         </label>
 
         <div className="car-banner">
-          <Tile name="car" bg="var(--blue)" size={36} radius={10} iconSize={18} />
+          <Tile name="car" bg="var(--blue)" size={40} radius={12} iconSize={20} />
           <span className="row__text" style={{ padding: 0 }}>
-            <span style={{ fontSize: 12, color: '#4a4f66' }}>{car ? 'قطع تركب على' : 'حتى تشوف القطع اللي تركب على سيارتك'}</span>
-            <span className="row__title" style={{ fontWeight: 700 }}>{label ?? 'اختار سيارتك'}</span>
+            <span className="car-banner__hint">{car ? 'قطع تركب على' : 'حتى تشوف القطع اللي تركب على سيارتك'}</span>
+            <span className="row__title" style={{ fontFamily: 'var(--font-display)' }}>{label ?? 'اختار سيارتك'}</span>
           </span>
-          <button type="button" className="pill pill--white" onClick={() => setPicking(true)}>
+          <button type="button" className="pill pill--blue" onClick={() => setPicking(true)}>
             {car ? 'تغيير' : 'اختيار'}
           </button>
         </div>
@@ -46,16 +54,19 @@ export default function Parts() {
         </div>
 
         {list.length === 0 ? (
-          <div className="card" style={{ padding: 20, textAlign: 'center', display: 'flex', flexDirection: 'column', gap: 12 }}>
-            <p className="muted">ما لكينا هالقطعة بالقائمة. اسأل قسم القطع مباشرة.</p>
+          <div className="card empty">
+            <Tile name="search" bg="var(--gray)" size={56} radius={18} iconSize={26} />
+            <h2>ما لكينا هالقطعة</h2>
+            <p className="muted">اسأل قسم القطع مباشرة، يجاوبوك على التوفر والسعر.</p>
             <a className="btn btn--tinted" href={waLink(company.phones.parts, partMessage(q || 'قطعة', label))} target="_blank" rel="noreferrer">
               <Icon name="chat" size={18} stroke={2.2} />
               اسأل على واتساب
             </a>
           </div>
         ) : (
-          <ul className="list" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+          <ul className="list" style={{ listStyle: 'none', margin: 0, padding: 0 }} aria-label={`${list.length} قطعة`}>
             {list.map((p) => {
+              const look = CATEGORY_LOOK[p.category]
               const price = p.price != null ? `${p.price.toLocaleString('en-US')} د.ع` : null
               const status: [string, string, string | null] =
                 p.inStock === true
@@ -64,9 +75,9 @@ export default function Parts() {
                     ? ['خلصان حالياً', 'var(--red)', price]
                     : [price ? 'اسأل عن التوفر' : 'اسأل عن التوفر والسعر', 'var(--orange)', price]
               return (
-                <li key={p.id} className="row" style={{ minHeight: 70 }}>
-                  <span className="part-thumb">
-                    <Icon name="gear" size={22} color="var(--blue)" stroke={1.8} />
+                <li key={p.id} className="row" style={{ minHeight: 74 }}>
+                  <span className="part-thumb" style={{ ['--c' as string]: look.color }}>
+                    <Icon name={look.icon} size={22} stroke={2} />
                   </span>
                   <span className="row__body">
                     <span className="row__text">
